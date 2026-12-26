@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Re:ANIME Auto Level</title>
+  </head>
+  <body>
+    <header class="head">
+      <img src="icons/icon48.png" width="38" height="38" alt="" />
+      <div class="head-copy">
+        <h1>Auto Level</h1>
+        <p>reanime.cz &middot; XP + Selenite</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="card account" aria-label="Account">
+        <div class="row between">
+          <div class="account-id">
+            <span class="eyebrow">Account</span>
+            <div class="account-name" id="account-name">Not connected</div>
+          </div>
+          <div class="level-badge">
+            <span class="eyebrow">Level</span>
+            <strong id="level">&mdash;</strong>
+          </div>
+        </div>
+        <div class="bar level-bar"><div id="level-fill" class="fill"></div></div>
+        <div class="row between small muted">
+          <span id="level-xp">&mdash;</span>
+          <span id="total-xp">&mdash;</span>
+        </div>
+      </section>
+
+      <section class="card today" aria-label="Today's progress">
+        <div class="row between">
+          <span class="eyebrow">Today</span>
+          <span class="pill" id="reset-label">Resets in &mdash;</span>
+        </div>
+        <div class="today-main">
+          <strong id="ep-count">0 / 40</strong>
+          <span class="muted">episodes</span>
+          <span class="spacer"></span>
+          <strong id="haul" class="haul">&mdash;</strong>
+        </div>
+        <div class="bar"><div id="ep-fill" class="fill"></div></div>
+        <div class="chips">
+          <span class="chip" id="full-chip">0 / 8 full-value</span>
+          <span class="chip" id="comp-chip">0 / 2 series</span>
+          <span class="chip" id="streak-chip">0 day streak</span>
+        </div>
+        <div class="selenite-strip">
+          <div class="row between small">
+            <span class="sel-head"><span class="eyebrow inline">Selenite</span> <strong id="sel-balance">&mdash;</strong></span>
+            <span id="sel-today">+0 today</span>
+          </div>
+          <div class="chips sel-chips">
+            <span class="chip" id="sel-adds">Adds 0 / 10</span>
+            <span class="chip" id="sel-ratings">Ratings 0 / 10</span>
+            <span class="chip" id="sel-comments">Comments 0</span>
+          </div>
+          <div class="sel-last-line"><span id="sel-last">Auto-farm idle</span></div>
+        </div>
+        <div class="row between small muted source-line">
+          <span id="source-line">Watched list only</span>
+          <span id="run-line"></span>
+        </div>
+      </section>
+
+      <section class="card current" aria-label="Current run">
+        <div class="status-row">
+          <span id="status-dot" class="dot idle" aria-hidden="true"></span>
+          <strong id="status-title">Idle</strong>
+          <span class="spacer"></span>
+          <span id="current-lang" class="tag" hidden></span>
+        </div>
+        <p id="status-text">Press Start. If you&rsquo;re signed out, Re:ANIME opens for sign-in.</p>
+        <div id="now-playing" hidden>
+          <div class="now-title" id="now-title"></div>
+          <div class="now-ep" id="now-ep"></div>
+          <div class="bar current-bar"><div id="ep-progress" class="fill accent-fill"></div></div>
+          <div class="row between small muted">
+            <span id="time-current">0:00</span>
+            <span id="time-target">&mdash;</span>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Preferred audio">
+            <button id="lang-sub" type="button" data-lang="sub" aria-pressed="false">Sub</button>
+            <button id="lang-dub" type="button" data-lang="dub" aria-pressed="true">Dub</button>
+          </div>
+          <button id="primary" type="button" class="primary">Start</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Plays muted in one tab; Selenite uses a hidden tab. Watched list only; Selenite adds go to Planning.
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
